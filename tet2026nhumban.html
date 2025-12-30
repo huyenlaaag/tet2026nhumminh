@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Year 2026 - Cùng Nhóm Bạn Thân</title>
+    <style>
+        :root {
+            --primary-gold: #ffd700;
+            --dark-bg: #0d0d1a;
+            --neon-pink: #ff2d75;
+            --soft-pink: #ffb7c5;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* --- Thanh Tiêu Đề Đa Tầng --- */
+        nav {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            border-bottom: 2px solid var(--primary-gold);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-gold);
+            text-shadow: 0 0 10px var(--primary-gold);
+        }
+
+        /* --- Lớp Nền Canvas --- */
+        #mainCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* --- Hero Section & Countdown --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle, rgba(30,30,70,0.2) 0%, rgba(13,13,26,1) 85%);
+        }
+
+        h1 {
+            font-size: clamp(3rem, 10vw, 6rem);
+            margin: 0;
+            background: linear-gradient(45deg, #ffd700, #fff, #ff8c00, #ffd700);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+        }
+
+        .countdown {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            min-width: 90px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-gold);
+        }
+
+        /* --- Section Chung --- */
+        .section {
+            padding: 100px 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h2.title {
+            text-align: center;
+            color: var(--primary-gold);
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+
+        /* --- Kỷ Niệm 2025 --- */
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .memory-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid #333;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--neon-pink);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- Mục Tiêu 2026 --- */
+        .goals-container {
+            background: linear-gradient(135deg, rgba(255,215,0,0.1) 0%, rgba(0,0,0,0) 100%);
+            padding: 40px;
+            border-radius: 30px;
+            border-left: 5px solid var(--primary-gold);
+        }
+
+        .goal-item {
+            font-size: 1.2rem;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* --- Hộp Thư Bí Mật --- */
+        .mailbox {
+            background: rgba(20, 20, 40, 0.8);
+            padding: 40px;
+            border-radius: 25px;
+            border: 2px dashed var(--primary-gold);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+
+        input, textarea {
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .btn-send {
+            padding: 15px;
+            background: var(--neon-pink);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-send:hover {
+            background: #ff0055;
+            box-shadow: 0 0 20px var(--neon-pink);
+        }
+
+        .message-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .sticky-note {
+            background: #fff8b1;
+            color: #333;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 5px 5px 10px rgba(0,0,0,0.3);
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            animation: appear 0.5s ease-out;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .countdown { gap: 5px; }
+            .time-box { min-width: 60px; padding: 10px; }
+            .time-box span { font-size: 1.5rem; }
+            nav { gap: 10px; font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="mainCanvas"></canvas>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#history">Kỷ Niệm</a>
+        <a href="#goals">Mục Tiêu</a>
+        <a href="#messages">Hộp Thư</a>
+        <a href="#" onclick="logout()" id="userDisplay" style="color: var(--primary-gold); border: 1px solid; padding: 0 10px; border-radius: 15px;">Đăng nhập</a>
+    </nav>
+
+    <section class="hero" id="home">
+        <h3 id="welcomeMsg">CHÚC MỪNG NĂM MỚI</h3>
+        <h1>2026</h1>
+        <div class="countdown" id="timer">
+            <div class="time-box"><span id="days">00</span>Ngày</div>
+            <div class="time-box"><span id="hours">00</span>Giờ</div>
+            <div class="time-box"><span id="minutes">00</span>Phút</div>
+            <div class="time-box"><span id="seconds">00</span>Giây</div>
+        </div>
+    </section>
+
+    <section class="section" id="history">
+        <h2 class="title">Nhìn Lại 2025</h2>
+        <div class="history-grid">
+            <div class="memory-card">
+                <h3>📸 Chuyến Đi Xa</h3>
+                <p>Kỷ niệm những cung đường chúng ta đã đi cùng nhau trong năm cũ.</p>
+            </div>
+            <div class="memory-card">
+                <h3>🔥 Những Buổi Tiệc</h3>
+                <p>Vui hết nấc, quậy hết mình trong mọi cuộc vui của nhóm.</p>
+            </div>
+            <div class="memory-card">
+                <h3>🤝 Luôn Bên Nhau</h3>
+                <p>Cảm ơn vì đã luôn đồng hành qua những lúc khó khăn nhất.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="goals">
+        <h2 class="title">Mục Tiêu Nhóm 2026</h2>
+        <div class="goals-container">
+            <div class="goal-item">✨ <span>Cùng nhau khám phá ít nhất 2 vùng đất mới.</span></div>
+            <div class="goal-item">✨ <span>Học một thứ gì đó mới (Coding, Gym, Nấu ăn).</span></div>
+            <div class="goal-item">✨ <span>Dành thời gian cho nhau mỗi cuối tuần.</span></div>
+            <div class="goal-item">✨ <span>Cùng nhau giàu có và thành công!</span></div>
+        </div>
+    </section>
+
+    <section class="section" id="messages">
+        <h2 class="title">Hộp Thư Bí Mật</h2>
+        <div class="mailbox">
+            <div class="input-group">
+                <input type="text" id="senderName" placeholder="Tên của bạn..." readonly>
+                <textarea id="secretMsg" rows="4" placeholder="Nhập lời chúc của bạn..."></textarea>
+                <button class="btn-send" onclick="sendMessage()">GỬI LỜI CHÚC NGAY</button>
+            </div>
+            <div class="message-board" id="messageBoard"></div>
+        </div>
+    </section>
+
+    <script>
+        // --- LOGIC TÀI KHOẢN ---
+        let currentUser = localStorage.getItem('groupUser');
+
+        function initUser() {
+            if (!currentUser) {
+                currentUser = prompt("Chào bạn! Hãy nhập tên của bạn để tham gia cùng nhóm:");
+                if (!currentUser) currentUser = "Thành viên bí ẩn";
+                localStorage.setItem('groupUser', currentUser);
+            }
+            document.getElementById('userDisplay').innerText = "👤 " + currentUser;
+            document.getElementById('senderName').value = currentUser;
+            document.getElementById('welcomeMsg').innerText = "CHÀO " + currentUser.toUpperCase() + ", CHÚC MỪNG NĂM MỚI";
+        }
+
+        function logout() {
+            localStorage.removeItem('groupUser');
+            location.reload();
+        }
+
+        // 1. ĐẾM NGƯỢC
+        const targetDate = new Date("Jan 1, 2026 00:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            if (diff <= 0) {
+                document.getElementById("timer").innerHTML = "<h1>CHÚC MỪNG NĂM MỚI 2026!</h1>";
+                return;
+            }
+            document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("minutes").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("seconds").innerText = Math.floor((diff % (1000 * 60)) / 1000);
+        }, 1000);
+
+        // 2. PHÁO HOA & HOA ĐÀO RƠI (CANVAS)
+        const canvas = document.getElementById('mainCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, petals = [], fireworks = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Petal {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * -height;
+                this.size = Math.random() * 8 + 4;
+                this.speed = Math.random() * 1.5 + 0.5;
+                this.angle = Math.random() * Math.PI * 2;
+                this.spin = Math.random() * 0.02;
+            }
+            update() {
+                this.y += this.speed;
+                this.x += Math.sin(this.angle) * 0.5;
+                this.angle += this.spin;
+                if (this.y > height) this.reset();
+            }
+            draw() {
+                ctx.fillStyle = "#ffb7c5";
+                ctx.beginPath();
+                ctx.ellipse(this.x, this.y, this.size, this.size/1.5, this.angle, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        class Firework {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = height;
+                this.targetY = Math.random() * (height / 2);
+                this.color = `hsl(${Math.random() * 360}, 100%, 60%)`;
+                this.done = false;
+            }
+            update() {
+                this.y -= 8;
+                if (this.y <= this.targetY) this.done = true;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 60; i++) petals.push(new Petal());
+
+        function loop() {
+            ctx.fillStyle = 'rgba(13, 13, 26, 0.2)';
+            ctx.fillRect(0, 0, width, height);
+            if (Math.random() < 0.03) fireworks.push(new Firework());
+            fireworks.forEach((fw, i) => {
+                fw.update();
+                fw.draw();
+                if (fw.done) {
+                    for(let j=0; j<20; j++) {
+                        ctx.fillStyle = fw.color;
+                        ctx.fillRect(fw.x + (Math.random()-0.5)*40, fw.y + (Math.random()-0.5)*40, 2, 2);
+                    }
+                    fireworks.splice(i, 1);
+                }
+            });
+            petals.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(loop);
+        }
+        loop();
+
+        // 3. LOGIC HỘP THƯ (CÓ LƯU TRỮ)
+        function loadMessages() {
+            const savedMsgs = JSON.parse(localStorage.getItem('groupMessages') || '[]');
+            const board = document.getElementById('messageBoard');
+            board.innerHTML = '';
+            savedMsgs.forEach(m => displayNote(m.name, m.text));
+        }
+
+        function displayNote(name, text) {
+            const board = document.getElementById('messageBoard');
+            const note = document.createElement('div');
+            note.className = 'sticky-note';
+            const randomRotate = Math.random() * 10 - 5;
+            note.style.transform = `rotate(${randomRotate}deg)`;
+            note.innerHTML = `<p>"${text}"</p><small style="text-align:right; font-weight:bold;">— ${name}</small>`;
+            board.prepend(note);
+        }
+
+        function sendMessage() {
+            const msg = document.getElementById('secretMsg').value;
+            if (!msg) return alert("Hãy nhập gì đó nhé!");
+
+            // Lưu vào localStorage
+            const savedMsgs = JSON.parse(localStorage.getItem('groupMessages') || '[]');
+            savedMsgs.push({ name: currentUser, text: msg });
+            localStorage.setItem('groupMessages', JSON.stringify(savedMsgs));
+
+            displayNote(currentUser, msg);
+            document.getElementById('secretMsg').value = "";
+        }
+
+        // Khởi chạy khi load trang
+        window.onload = () => {
+            initUser();
+            loadMessages();
+        };
+    </script>
+</body>
+</html>
